@@ -9,12 +9,12 @@
     <link rel="icon" type="image/svg+xml" href="../../../images/bacteria favicon.svg">
 
     <link rel="stylesheet" href="../../../static/custom.css">
+    <link rel="stylesheet" href="../../../static/kb.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- MathJax para matemáticas -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
             tex: {
@@ -45,6 +45,8 @@
                 <a href="../../../index.html" data-es="Inicio" data-en="Home">Inicio</a>
                 <a href="../../../workshop2025.html" data-es="Workshop 2025" data-en="Workshop 2025">Workshop 2025</a>
                 <a href="../../../about.html" data-es="Sobre Nosotros" data-en="About Us">Sobre Nosotros</a>
+                <a href="../../../learn.html" data-es="Guía de inicio" data-en="Start guide">Guía de inicio</a>
+                <a href="../../../lab.html" data-es="Laboratorio 3D" data-en="3D Lab">Laboratorio 3D</a>
                 <a href="https://github.com/polarbio/wsynbio-2025" target="_blank">GitHub</a>
                 
                 <!-- Language Toggle -->
@@ -105,10 +107,17 @@
                 </p>
             </div>
 
-            <div class="math-block">
+            <div class="math-block only-es">
                     $$\begin{eqnarray}
                      \text{DNA} &\xrightarrow{\theta} \text{DNA} + M_{\text{gfp}} && \quad M_{\text{gfp}} \xrightarrow{\delta} \emptyset &&  \quad \text{Transcripción y degradación de mRNA}\\
-                     M_{\text{gfp}} &\xrightarrow{\rho} M_{\text{gfp}} + \text{GFP} && \text{GFP} \xrightarrow{\phi} \emptyset && \quad \text{Traducción y degradación de la proteina}
+                     M_{\text{gfp}} &\xrightarrow{\rho} M_{\text{gfp}} + \text{GFP} && \text{GFP} \xrightarrow{\phi} \emptyset && \quad \text{Traducción y degradación de la proteína}
+                    \end{eqnarray}$$
+            </div>
+
+<div class="math-block only-en">
+                    $$\begin{eqnarray}
+                     \text{DNA} &\xrightarrow{\theta} \text{DNA} + M_{\text{gfp}} && \quad M_{\text{gfp}} \xrightarrow{\delta} \emptyset &&  \quad \text{Transcription and degradation of mRNA}\\
+                     M_{\text{gfp}} &\xrightarrow{\rho} M_{\text{gfp}} + \text{GFP} && \text{GFP} \xrightarrow{\phi} \emptyset && \quad \text{Translation and degradation of the protein}
                     \end{eqnarray}$$
             </div>
             
@@ -181,9 +190,19 @@ simple_update = np.array(
 
             </div>
 
-            <div class="math-block">
+            <div class="math-block only-es">
                     $$\begin{align*}
                     && M_{\text{gfp}} && \text{GFP} && \text{Tasa}\\
+                    \text{DNA} &\xrightarrow{\theta} \text{DNA} + M_{\text{gfp}} & +1 && 0 && \theta \left [\frac{\mu M}{h} \right ] \\
+                    M_{\text{gfp}} &\xrightarrow{\delta} \emptyset & -1 && 0 && \delta \left [\frac{1}{h} \right ]\\
+                    M_{\text{gfp}} &\xrightarrow{\rho} M_{\text{gfp}} + \text{GFP} & 0 && +1 && \rho \left [\frac{1}{h} \right ]\\
+                    \text{GFP} &\xrightarrow{\phi} \emptyset & 0 && -1 && \phi \left [\frac{1}{h} \right ]
+                    \end{align*}$$
+            </div>
+
+<div class="math-block only-en">
+                    $$\begin{align*}
+                    && M_{\text{gfp}} && \text{GFP} && \text{Rate}\\
                     \text{DNA} &\xrightarrow{\theta} \text{DNA} + M_{\text{gfp}} & +1 && 0 && \theta \left [\frac{\mu M}{h} \right ] \\
                     M_{\text{gfp}} &\xrightarrow{\delta} \emptyset & -1 && 0 && \delta \left [\frac{1}{h} \right ]\\
                     M_{\text{gfp}} &\xrightarrow{\rho} M_{\text{gfp}} + \text{GFP} & 0 && +1 && \rho \left [\frac{1}{h} \right ]\\
@@ -198,9 +217,19 @@ simple_update = np.array(
                 </p>
             </div>
 
-            <div class="math-block">
+            <div class="math-block only-es">
                     $$\begin{align*}
                      && M_{\text{gfp}} && \text{GFP} && \text{Tasa} && \text{Probabilidad}\\
+                    \text{DNA} &\xrightarrow{\theta} \text{DNA} + M_{\text{gfp}} & +1 && 0 && \theta \left [\frac{\mu M}{h} \right ] && \theta \times \Omega\\
+                    M_{\text{gfp}} &\xrightarrow{\delta} \emptyset & -1 && 0 && \delta \left [\frac{1}{h} \right ] && \delta \times m_{\text{gfp}}\\
+                    M_{\text{gfp}} &\xrightarrow{\rho} M_{\text{gfp}} + \text{GFP} & 0 && +1 && \rho \left [\frac{1}{h} \right ] && \rho \times m_{\text{gfp}}\\
+                    \text{GFP} &\xrightarrow{\phi} \emptyset & 0 && -1 && \phi \left [\frac{1}{h} \right ] && \phi \times \text{gfp}
+                    \end{align*}$$
+            </div>
+
+<div class="math-block only-en">
+                    $$\begin{align*}
+                     && M_{\text{gfp}} && \text{GFP} && \text{Rate} && \text{Probability}\\
                     \text{DNA} &\xrightarrow{\theta} \text{DNA} + M_{\text{gfp}} & +1 && 0 && \theta \left [\frac{\mu M}{h} \right ] && \theta \times \Omega\\
                     M_{\text{gfp}} &\xrightarrow{\delta} \emptyset & -1 && 0 && \delta \left [\frac{1}{h} \right ] && \delta \times m_{\text{gfp}}\\
                     M_{\text{gfp}} &\xrightarrow{\rho} M_{\text{gfp}} + \text{GFP} & 0 && +1 && \rho \left [\frac{1}{h} \right ] && \rho \times m_{\text{gfp}}\\
@@ -562,5 +591,7 @@ bokeh.io.show(bokeh.layouts.row(plots))
         MathJax.typesetPromise();
     }
 </script>
+    <script src="../../../static/lecture-kit.js"></script>
+    <script src="../../../static/motion.js"></script>
 </body>
 </html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Laboratorio 3D - EBCP Latam" data-en="3D Lab - EBCP Latam">Laboratorio 3D - EBCP Latam</title>
+<link rel="icon" type="image/svg+xml" href="./images/bacteria favicon.svg">
+<link rel="stylesheet" href="./static/custom.css"><link rel="stylesheet" href="./static/kb.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="./static/vendor/plotly.min.js"></script>
+</head><body>
+<header class="header"><nav class="navbar">
+<div class="nav-brand"><img src="./images/logobacteria.svg" alt="EBCP Latam" class="nav-logo"><span class="brand-text">EBCP Latam</span></div>
+<div class="nav-links">
+<a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+<a href="workshop2025.html">Workshop 2025</a>
+<a href="learn.html" data-es="Guía de inicio" data-en="Start guide">Guía de inicio</a>
+<a href="lab.html" data-es="Laboratorio 3D" data-en="3D Lab">Laboratorio 3D</a>
+<div class="language-toggle"><button class="lang-btn active" data-lang="es">ESP</button><button class="lang-btn" data-lang="en">EN</button></div>
+</div></nav></header><section class="kb-hero"><div class="kb-hero-in">
+<span class="kb-pill" data-es="Laboratorio 3D" data-en="3D Lab">Laboratorio 3D</span>
+<h1 data-es="Mueve un parámetro. <span>Mira cambiar el sistema.</span>" data-en="Move a parameter. <span>Watch the system change.</span>">Mueve un parámetro. <span>Mira cambiar el sistema.</span></h1>
+<p data-es="Modelos interactivos de circuitos genéticos. Gira la figura con el mouse; la animación se detiene cuando tomas el control." data-en="Interactive models of genetic circuits. Rotate with your mouse; the animation pauses when you take control.">Modelos interactivos de circuitos genéticos. Gira la figura con el mouse; la animación se detiene cuando tomas el control.</p></div></section>
+
+<main class="kb-wrap">
+<div class="lab-tabs" id="tabs"></div>
+<div class="lab-app">
+<div class="lab-stage"><div id="plot"></div></div>
+<aside class="lab-panel">
+<h3 id="mt"></h3><p id="md"></p><div class="lab-eq" id="me"></div>
+<div class="lab-ctl"><div class="lab-val"><span id="pl"></span><output id="pv"></output></div><input type="range" id="sl"></div>
+<div class="lab-btns"><button class="lab-btn on" id="play"></button><button class="lab-btn on" id="rot"></button></div>
+<div class="lab-watch" id="mw"></div>
+</aside></div></main>
+<footer class="footer"><div class="container"><p data-es="&copy; EBCP Latam. Laboratorio del Dr. Christian Cuba Samaniego" data-en="&copy; EBCP Latam. Laboratory of Dr. Christian Cuba Samaniego">&copy; EBCP Latam. Laboratorio del Dr. Christian Cuba Samaniego</p></div></footer>
+<script src="./static/kb.js"></script><script src="./static/motion.js"></script>
+<script>
+function labFail(msg){const p=document.getElementById('plot');p.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;color:#64748b';p.textContent=msg;}
+(function(){const c=document.createElement('canvas');const gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+ if(typeof Plotly==='undefined')labFail(kbLang()=='es'?'No se pudo cargar la librería de gráficos. Recarga la página.':'Could not load the plotting library. Reload the page.');
+ else if(!gl)labFail(kbLang()=='es'?'Tu navegador tiene WebGL desactivado; los gráficos 3D lo necesitan. Actívalo en la configuración del navegador.':'WebGL is disabled in your browser; 3D plots need it. Enable it in browser settings.');
+ window.labOK=typeof Plotly!=='undefined'&&!!gl;})();
+const font={family:'Inter, sans-serif'},base={margin:{l:0,r:0,t:0,b:0},font,paper_bgcolor:'rgba(0,0,0,0)'};
+const T=(a,b)=>({es:a,en:b});
+// ---- Modelos ----
+function hill(K){const xs=[...Array(48)].map((_,i)=>i*10/47),ns=[...Array(34)].map((_,i)=>1+i*7/33);
+ return {data:[{type:'surface',x:xs,y:ns,z:ns.map(n=>xs.map(x=>x**n/(K**n+x**n))),colorscale:[[0,'#f0f0f0'],[1,'#5c5c5c']],cmin:0,cmax:1,showscale:false}],
+ layout:{scene:{xaxis:{title:'x'},yaxis:{title:'n'},zaxis:{title:'resp.',range:[0,1]}}}};}
+function rep(n){const a=216,b=.2,dt=.05;let s=[1,2,3,4,5,6];const X=[],Y=[],Z=[],C=[];
+ const f=s=>{const r=[];for(let i=0;i<3;i++)r.push(-s[i]+a/(1+Math.pow(s[3+(i+2)%3],n)));for(let i=0;i<3;i++)r.push(-b*(s[3+i]-s[i]));return r};
+ const ad=(s,k,h)=>s.map((v,i)=>v+h*k[i]);
+ for(let t=0;t<4000;t++){const k1=f(s),k2=f(ad(s,k1,dt/2)),k3=f(ad(s,k2,dt/2)),k4=f(ad(s,k3,dt));
+  s=s.map((v,i)=>v+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));if(t%4==0){X.push(s[3]);Y.push(s[4]);Z.push(s[5]);C.push(t);}}
+ return {data:[{type:'scatter3d',mode:'lines',x:X,y:Y,z:Z,line:{width:5,color:C,colorscale:[[0,'#c4c4c4'],[1,'#111']]}}],
+ layout:{scene:{xaxis:{title:'P1',range:[0,300]},yaxis:{title:'P2',range:[0,300]},zaxis:{title:'P3',range:[0,300]}}}};}
+function toggle(n){const as=[...Array(110)].map((_,i)=>.1+i*11.9/109),A=[],X=[],Y=[],C=[];
+ as.forEach(a=>{const g=x=>x-a/(1+Math.pow(a/(1+Math.pow(x,n)),n));let x0=1e-6,g0=g(x0);
+  for(let i=1;i<=400;i++){const x1=a*i/400,g1=g(x1);
+   if(g0*g1<0){let lo=x0,hi=x1;for(let k=0;k<36;k++){const m=(lo+hi)/2;(g(lo)*g(m)<=0)?hi=m:lo=m;}
+    const x=(lo+hi)/2,y=a/(1+Math.pow(x,n)),sym=Math.abs(x-y)<1e-3*Math.max(1,x),sg=a*n*Math.pow(y,n-1)/Math.pow(1+Math.pow(y,n),2);
+    A.push(a);X.push(x);Y.push(y);C.push(sym&&sg>1?1:0);}x0=x1;g0=g1;}});
+ return {data:[{type:'scatter3d',mode:'markers',x:A,y:X,z:Y,marker:{size:3,color:C,colorscale:[[0,'#111'],[1,'#a8a8a8']],cmin:0,cmax:1}}],
+ layout:{scene:{xaxis:{title:'a',range:[0,12]},yaxis:{title:'X',range:[0,12]},zaxis:{title:'Y',range:[0,12]}}}};}
+const M={
+ hill:{build:hill,min:.5,max:5,step:.05,val:2,p:'K',tab:T('Función de Hill','Hill function'),
+  t:T('¿Cómo responde un gen?','How does a gene respond?'),eq:'resp = xⁿ / (Kⁿ + xⁿ)',
+  d:T('Respuesta de un gen a la concentración x de su regulador, según el coeficiente de Hill n. K es la concentración a la que la respuesta llega a la mitad.','Gene response to its regulator concentration x, for Hill coefficient n. K is the concentration at which the response reaches half.'),
+  w:T('<b>Observa:</b> con n = 1 la curva es suave; al subir n se vuelve un interruptor. Al mover K, el punto de quiebre se desplaza.','<b>Watch:</b> with n = 1 the curve is smooth; as n grows it becomes a switch. Moving K shifts the switching point.')},
+ rep:{build:rep,min:1,max:3,step:.05,val:2,p:'n',tab:T('Represilador','Repressilator'),
+  t:T('Del equilibrio a las oscilaciones','From equilibrium to oscillations'),eq:'dmᵢ/dt = −mᵢ + α/(1+pⱼⁿ)\ndpᵢ/dt = −β(pᵢ − mᵢ)',
+  d:T('Tres genes que se reprimen en anillo. Cada eje es la concentración de una proteína y la curva es su trayectoria en el tiempo (el color avanza con el tiempo).','Three genes repressing each other in a ring. Each axis is one protein concentration and the curve is its trajectory over time (color advances with time).'),
+  w:T('<b>Observa:</b> con n bajo la trayectoria se enrolla hacia un punto (equilibrio). Con n ≥ 2 aparece un ciclo cerrado: el circuito oscila.','<b>Watch:</b> with low n the trajectory spirals into a point (equilibrium). With n ≥ 2 a closed loop appears: the circuit oscillates.')},
+ toggle:{build:toggle,min:1,max:5,step:.1,val:3,p:'n',tab:T('Toggle switch','Toggle switch'),
+  t:T('Biestabilidad y bifurcación','Bistability and bifurcation'),eq:'dx/dt = a/(1+yⁿ) − x\ndy/dt = a/(1+xⁿ) − y',
+  d:T('Dos genes que se reprimen mutuamente. Cada punto es un estado estacionario (X, Y) para una producción a. Negro: estable. Gris: inestable.','Two genes repressing each other. Each point is a steady state (X, Y) for production a. Black: stable. Gray: unstable.'),
+  w:T('<b>Observa:</b> con n = 1 hay un solo equilibrio. Con n > 1 la rama central se vuelve inestable y aparecen dos ramas estables: el circuito puede recordar un estado.','<b>Watch:</b> with n = 1 there is a single equilibrium. With n > 1 the central branch turns unstable and two stable branches appear: the circuit can remember a state.')}};
+// ---- Estado y render ----
+const $=id=>document.getElementById(id),sl=$('sl');
+let cur=(location.hash.slice(1) in M)?location.hash.slice(1):'hill',val=M[cur].val,playing=true,rotating=true,dir=1,angle=0,busy=false,fresh=true;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){playing=false;rotating=false;}
+function draw(){if(busy)return;busy=true;requestAnimationFrame(()=>{const m=M[cur],r=m.build(val);
+ const lay=Object.assign({},base,r.layout,{uirevision:cur});lay.scene=Object.assign({aspectmode:'cube'},r.layout.scene);
+ if(fresh){lay.scene.camera={eye:{x:1.6,y:-1.6,z:.9}};fresh=false;}
+ Plotly.react('plot',r.data,lay,{responsive:true,displaylogo:false,displayModeBar:false});$('pv').textContent=m.p+' = '+(+val).toFixed(2);busy=false;});}
+function text(){const m=M[cur],l=kbLang();
+ $('tabs').innerHTML=Object.keys(M).map(k=>`<button class="lab-tab ${k==cur?'on':''}" data-k="${k}">${M[k].tab[l]}</button>`).join('');
+ $('mt').textContent=m.t[l];$('md').textContent=m.d[l];$('me').innerHTML=m.eq.replace(/\n/g,'<br>');$('mw').innerHTML=m.w[l];
+ $('pl').textContent=l=='es'?'Parámetro '+m.p:'Parameter '+m.p;
+ $('play').textContent=(playing?'⏸ ':'▶ ')+(l=='es'?(playing?'Pausar':'Animar'):(playing?'Pause':'Animate'));
+ $('rot').textContent=(rotating?'⟳ ':'⟳ ')+(l=='es'?(rotating?'Girando':'Girar'):(rotating?'Rotating':'Rotate'));
+ $('play').classList.toggle('on',playing);$('rot').classList.toggle('on',rotating);
+ document.querySelectorAll('.lab-tab').forEach(b=>b.onclick=()=>select(b.dataset.k));}
+function select(k){cur=k;const m=M[k];val=m.val;sl.min=m.min;sl.max=m.max;sl.step=m.step;sl.value=val;fresh=true;history.replaceState(null,'','#'+k);Plotly.purge('plot');text();draw();}
+sl.addEventListener('input',()=>{val=+sl.value;playing=false;text();draw();});
+$('play').onclick=()=>{playing=!playing;text();};$('rot').onclick=()=>{rotating=!rotating;text();};
+$('plot').addEventListener('pointerdown',()=>{rotating=false;text();});
+document.addEventListener('langchange',text);
+// Bucle de animación: barrido suave del parámetro + giro de cámara
+let last=0;function loop(t){requestAnimationFrame(loop);if(document.hidden)return;
+ const m=M[cur];
+ if(playing&&t-last>70){last=t;val+=dir*m.step;if(val>=m.max){val=m.max;dir=-1}if(val<=m.min){val=m.min;dir=1}sl.value=val;draw();}
+ if(rotating&&$('plot').data){angle+=.004;Plotly.relayout('plot',{'scene.camera.eye':{x:1.9*Math.cos(angle+.8),y:1.9*Math.sin(angle+.8)*-1,z:.9}});}}
+if(window.labOK){select(cur);requestAnimationFrame(loop);}else text();
+</script></body></html>

@@ -9,12 +9,12 @@
     <link rel="icon" type="image/svg+xml" href="../../../images/bacteria favicon.svg">
 
     <link rel="stylesheet" href="../../../static/custom.css">
+    <link rel="stylesheet" href="../../../static/kb.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- MathJax para matemáticas -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
             tex: {
@@ -45,6 +45,8 @@
                 <a href="../../../index.html" data-es="Inicio" data-en="Home">Inicio</a>
                 <a href="../../../workshop2025.html" data-es="Workshop 2025" data-en="Workshop 2025">Workshop 2025</a>
                 <a href="../../../about.html" data-es="Sobre Nosotros" data-en="About Us">Sobre Nosotros</a>
+                <a href="../../../learn.html" data-es="Guía de inicio" data-en="Start guide">Guía de inicio</a>
+                <a href="../../../lab.html" data-es="Laboratorio 3D" data-en="3D Lab">Laboratorio 3D</a>
                 <a href="https://github.com/polarbio/wsynbio-2025" target="_blank">GitHub</a>
                 
                 <!-- Language Toggle -->
@@ -119,11 +121,19 @@
                    Consideremos una ligera variante del sistema que estudiamos en la Lecture Note #1. Sean $Y$ y $Z$ dos genes que producen proteinas del mismo nombre en respuesta a ciertas entradas $X_1$ y $X_2$ que controlan dicha producción (e.g., moléculas pequeñas en un promotor inducible). Las proteinas $Y$ y $Z$ pueden interactuar entre ellas por secuestramiento molecular. Podemos describir este sistema con las siguientes reacciones químicas:
                 </p>
 
-                <div class="math-block">
+                <div class="math-block only-es">
                     $$\begin{align}
-                   X_1 &\xrightarrow{w_1} Y && Y \xrightarrow{\delta} \emptyset && \text{Producción and degradación de $Y$}\\
+                   X_1 &\xrightarrow{w_1} Y && Y \xrightarrow{\delta} \emptyset && \text{Producción y degradación de $Y$}\\
                     X_2 &\xrightarrow{w_2} Z && Z \xrightarrow{\delta} \emptyset && \text{Producción y degradación de $Z$}\\
                     Y + Z &\overset{a}{\underset{d}{\leftrightarrows}} C && C \xrightarrow{\delta} \emptyset && \text{Secuestramiento y degradación de $C$}
+                    \end{align}$$
+                </div>
+
+<div class="math-block only-en">
+                    $$\begin{align}
+                   X_1 &\xrightarrow{w_1} Y && Y \xrightarrow{\delta} \emptyset && \text{Production and degradation of $Y$}\\
+                    X_2 &\xrightarrow{w_2} Z && Z \xrightarrow{\delta} \emptyset && \text{Production and degradation of $Z$}\\
+                    Y + Z &\overset{a}{\underset{d}{\leftrightarrows}} C && C \xrightarrow{\delta} \emptyset && \text{Sequestration and degradation of $C$}
                     \end{align}$$
                 </div>
 
@@ -466,5 +476,7 @@
             MathJax.typesetPromise();
         }
     </script>
+    <script src="../../../static/lecture-kit.js"></script>
+    <script src="../../../static/motion.js"></script>
 </body>
 </html>

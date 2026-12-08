@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="./images/bacteria favicon.svg">
 
     <link rel="stylesheet" href="./static/custom.css">
+    <link rel="stylesheet" href="./static/kb.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -22,9 +23,10 @@
                 <span class="brand-text">EBCP Latam 2026</span>
             </div>
             <div class="nav-links">
-                <a href="schedules.html" data-es="Horarios" data-en="Schedules">Horarios</a>
                 <a href="about.html" data-es="Sobre Nosotros" data-en="About Us">Sobre nosotros</a>
                 <a href="workshop2025.html" data-es="Workshop 2025" data-en="Workshop 2025">Workshop 2025</a>
+                <a href="learn.html" data-es="Guía de inicio" data-en="Start guide">Guía de inicio</a>
+                <a href="lab.html" data-es="Laboratorio 3D" data-en="3D Lab">Laboratorio 3D</a>
                 <a href="https://github.com/polarbio/wsynbio-2025" target="_blank">GitHub</a>
 
                 <div class="language-toggle">
@@ -44,37 +46,6 @@
                 Engineering Biological Circuits Program LATAM
             </div>
 
-            <div class="countdown">
-                    <div id="timer" class="timer">
-                        <div>
-                            <span id="days">00</span>
-                            <small data-es="días" data-en="days">días</small>
-                        </div>
-                        <div>
-                            <span id="hours">00</span>
-                            <small data-es="horas" data-en="hours">horas</small>
-                        </div>
-                        <div>
-                            <span id="minutes">00</span>
-                            <small data-es="min" data-en="min">min</small>
-                        </div>
-                        <div>
-                            <span id="seconds">00</span>
-                            <small data-es="seg" data-en="sec">seg</small>
-                        </div>
-                </div>
-            </div>
-
-
-            <!-- Fechas del curso (informativo, fuera del carrusel) -->
-            <div class="course-dates">
-                <h3 data-es="El curso se desarrollará del <strong>5 al 14 de agosto de 2026</strong>" 
-                data-en="The course will take place from <strong>August 5 to 14, 2026</strong>">
-                El curso se desarrollará del <strong>5 al 14 de agosto de 2026</strong>
-                </h3>
-            </div>
-
-            
             <h1 class="hero-title">
                 <span data-es="Curso 2026" data-en="Course 2026">Curso 2026</span><br>
                 <span class="highlight" data-es="Workshop SynBio" data-en="SynBio Workshop">Workshop SynBio</span>
@@ -105,7 +76,7 @@
         </div>
     </footer>
 
-    <!-- JavaScript para cambio de idioma, horarios y countdown -->
+    <!-- JavaScript para cambio de idioma -->
     <script>
         // ================== GESTOR DE IDIOMA ==================
         class LanguageManager {
@@ -139,61 +110,18 @@
                 document.querySelectorAll(".lang-btn").forEach(btn => {
                     btn.classList.toggle("active", btn.dataset.lang === lang);
                 });
-
-                // Actualizar horarios y título
-                renderSchedules(lang);
+                // Actualizar título
                 document.title = lang === "es"
                     ? "EBCP Latam 2026 - Workshop SynBio"
                     : "EBCP Latam 2026 - SynBio Workshop";
             }
         }
 
-        const baseStart = new Date("2026-08-05T12:00:00-04:00"); // 12:00 Boston (EDT)
-        const baseEnd   = new Date("2026-08-14T13:00:00-04:00"); // 13:00 Boston (EDT)
-
-        function formatTime(date, tz, lang) {
-            return new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-US", {
-                hour: "2-digit",
-                minute: "2-digit",
-                timeZone: tz
-            }).format(date);
-        }
-
-
-        // ================== COUNTDOWN ==================
-        const eventDate = new Date("2026-08-05T12:00:00-04:00").getTime();
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = eventDate - now;
-
-            if (distance <= 0) {
-                document.getElementById("timer").innerHTML =
-                    langManager.currentLang === "es"
-                        ? "¡El curso ha comenzado!"
-                        : "The course has started!";
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((distance / (1000 * 60)) % 60);
-            const seconds = Math.floor((distance / 1000) % 60);
-
-            document.getElementById("days").textContent = days.toString().padStart(2, "0");
-            document.getElementById("hours").textContent = hours.toString().padStart(2, "0");
-            document.getElementById("minutes").textContent = minutes.toString().padStart(2, "0");
-            document.getElementById("seconds").textContent = seconds.toString().padStart(2, "0");
-        }
-        setInterval(updateCountdown, 1000);
-
         // ================== INICIO ==================
         const langManager = new LanguageManager();
-        document.addEventListener("DOMContentLoaded", () => {
-            renderSchedules(langManager.currentLang);
-            updateCountdown();
-        });
     </script>
 
 
+    <script src="./static/motion.js"></script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Guía de inicio - EBCP Latam" data-en="Start guide - EBCP Latam">Guía de inicio - EBCP Latam</title>
+<link rel="icon" type="image/svg+xml" href="./images/bacteria favicon.svg">
+<link rel="stylesheet" href="./static/custom.css"><link rel="stylesheet" href="./static/kb.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<header class="header"><nav class="navbar">
+<div class="nav-brand"><img src="./images/logobacteria.svg" alt="EBCP Latam" class="nav-logo"><span class="brand-text">EBCP Latam</span></div>
+<div class="nav-links">
+<a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+<a href="workshop2025.html">Workshop 2025</a>
+<a href="learn.html" data-es="Guía de inicio" data-en="Start guide">Guía de inicio</a>
+<a href="lab.html" data-es="Laboratorio 3D" data-en="3D Lab">Laboratorio 3D</a>
+<div class="language-toggle"><button class="lang-btn active" data-lang="es">ESP</button><button class="lang-btn" data-lang="en">EN</button></div>
+</div></nav></header>
+
+<div class="docs">
+<button class="docs-tog" id="tog">☰ <span data-es="Menú de la guía" data-en="Guide menu">Menú de la guía</span></button>
+<aside class="docs-side" id="side">
+<input class="kb-search" id="q" type="search" placeholder="Buscar / Search…">
+<div id="nav"></div>
+</aside>
+<main class="docs-main">
+<section id="prereq">
+<h2 data-es="Qué conviene saber" data-en="What helps to know">Qué conviene saber</h2>
+<div class="kb-grid">
+<div class="kb-card"><div class="ic">∫</div><h3 data-es="Matemáticas" data-en="Math">Matemáticas</h3><p data-es="Derivadas e integrales básicas. Lo demás (eigenvalores, Jacobianos) se explica en las lectures." data-en="Basic derivatives and integrals. The rest (eigenvalues, Jacobians) is explained in the lectures.">Derivadas e integrales básicas.</p></div>
+<div class="kb-card"><div class="ic">&lt;/&gt;</div><h3>Python</h3><p data-es="Variables, funciones, listas y gráficos con matplotlib. TN1 refuerza el resto." data-en="Variables, functions, lists and matplotlib plots. TN1 covers the rest.">Variables, funciones y listas.</p></div>
+<div class="kb-card"><div class="ic">☁</div><h3>Colab</h3><p data-es="Los notebooks corren en el navegador con una cuenta de Google. No instalas nada." data-en="Notebooks run in the browser with a Google account. Nothing to install.">Notebooks en el navegador.</p></div>
+</div></section>
+<section id="leer">
+<h2 data-es="Cómo leer el sitio" data-en="How to read this site">Cómo leer el sitio</h2>
+<div class="kb-grid">
+<div class="kb-card"><div class="ic">LN</div><h3>Lectures</h3><p data-es="La teoría. Léelas en orden." data-en="The theory. Read them in order.">La teoría. Léelas en orden.</p></div>
+<div class="kb-card"><div class="ic">TN</div><h3>Technical Notes</h3><p data-es="Herramientas de código. Consúltalas cuando una lecture las mencione." data-en="Coding tools. Consult them when a lecture mentions them.">Herramientas de código.</p></div>
+<div class="kb-card"><div class="ic">TA</div><h3 data-es="Tareas" data-en="Assignments">Tareas</h3><p data-es="Práctica en Colab. Empieza por las simulaciones recomendadas." data-en="Colab practice. Start with the recommended simulations.">Práctica en Colab.</p></div>
+<div class="kb-card"><div class="ic">3D</div><h3 data-es="Laboratorio" data-en="Lab">Laboratorio</h3><p data-es="Juega con los modelos antes o después de leer. Cada lecture enlaza al gráfico relacionado." data-en="Play with the models before or after reading. Each lecture links to its related plot.">Juega con los modelos.</p></div>
+</div></section>
+<section id="glosario">
+<h2 data-es="Glosario" data-en="Glossary">Glosario</h2>
+<div class="kb-terms" id="gloss"></div>
+</section>
+</main></div>
+<footer class="footer"><div class="container"><p data-es="&copy; EBCP Latam. Laboratorio del Dr. Christian Cuba Samaniego" data-en="&copy; EBCP Latam. Laboratory of Dr. Christian Cuba Samaniego">&copy; EBCP Latam. Laboratorio del Dr. Christian Cuba Samaniego</p></div></footer>
+<script src="./static/kb.js"></script><script src="./static/motion.js"></script>
+<script>
+const L=(a,b)=>({es:a,en:b}),D='lectures/';
+const MAT=[["LN1","LN/LN1",L("Regulación de genes","Gene regulation")],["LN2","LN/LN2",L("Sistemas dinámicos","Dynamic systems")],["LN3","LN/LN3",L("Controladores biomoleculares","Biomolecular controllers")],["LN4","LN/LN4",L("Redes neuronales biomoleculares","Biomolecular neural networks")],
+["TN1","TN/TN1",L("EDOs con SciPy","ODEs with SciPy")],["TN2","TN/TN2",L("Simulación estocástica","Stochastic simulation")],["TN3","TN/TN3",L("Estabilidad local","Local stability")],
+["TA1","TA/TA1",L("Tarea 1","Assignment 1")],["TA2","TA/TA2",L("Tarea 2","Assignment 2")],["TA3","TA/TA3",L("Tarea 3","Assignment 3")],["TA4","TA/TA4",L("Tarea 4","Assignment 4")]];
+const ref=k=>D+k.slice(0,2)+'/'+k+'/index_'+k+'.html';
+const NM={"Hill": ["Función de Hill", "Hill function"], "ARNm / mRNA": ["ARNm", "mRNA"], "Estado estacionario": ["Estado estacionario", "Steady state"], "Secuestramiento": ["Secuestramiento", "Sequestration"], "EDO / ODE": ["EDO", "ODE"], "Estequiometría": ["Estequiometría", "Stoichiometry"], "Gillespie": ["Gillespie", "Gillespie"], "Multiestabilidad": ["Multiestabilidad", "Multistability"], "Toggle switch": ["Toggle switch", "Toggle switch"], "Bifurcación": ["Bifurcación", "Bifurcation"], "Represilador": ["Represilador", "Repressilator"], "Nullclina": ["Nullclina", "Nullcline"], "Jacobiano": ["Jacobiano", "Jacobian"], "Eigenvalor": ["Eigenvalor", "Eigenvalue"], "IFFL": ["IFFL", "IFFL"]};
+const GL=[
+["Hill",L("Función sigmoidea: cuánto responde un gen a un regulador. El coeficiente n marca qué tan abrupta es.","Sigmoid function: how much a gene responds to a regulator. The coefficient n sets how sharp it is."),"LN1","hill"],
+["ARNm / mRNA",L("Molécula intermedia entre el gen (ADN) y la proteína.","Intermediate molecule between the gene (DNA) and the protein."),"LN1"],
+["Estado estacionario",L("Las concentraciones dejan de cambiar porque producción y degradación se igualan.","Concentrations stop changing because production and degradation balance."),"LN1"],
+["Secuestramiento",L("Unión estrecha que retira una molécula del juego; sirve para crear umbrales.","Tight binding that removes a molecule from action; useful to create thresholds."),"LN1"],
+["EDO / ODE",L("Ecuación diferencial ordinaria: cómo cambia una concentración en el tiempo.","Ordinary differential equation: how a concentration changes over time."),"TN1"],
+["Estequiometría",L("Tabla de cuántas moléculas gana o pierde cada especie en cada reacción.","Table of how many molecules each species gains or loses per reaction."),"TN2"],
+["Gillespie",L("Algoritmo que simula reacciones una a una, capturando el azar.","Algorithm that simulates reactions one at a time, capturing randomness."),"TN2"],
+["Multiestabilidad",L("Varios estados estables posibles, como un interruptor ON/OFF.","Several possible stable states, like an ON/OFF switch."),"LN2","toggle"],
+["Toggle switch",L("Dos genes que se reprimen mutuamente y pueden recordar un estado.","Two genes that repress each other and can remember a state."),"LN2","toggle"],
+["Bifurcación",L("Cambio cualitativo del comportamiento al variar un parámetro.","Qualitative change in behavior as a parameter varies."),"LN2","toggle"],
+["Represilador",L("Tres genes que se reprimen en anillo y pueden oscilar.","Three genes repressing each other in a ring that can oscillate."),"LN2","rep"],
+["Nullclina",L("Curva donde la derivada de una variable es cero; sus cruces son equilibrios.","Curve where a variable's derivative is zero; crossings are equilibria."),"TN3"],
+["Jacobiano",L("Matriz de derivadas parciales que describe el sistema cerca de un equilibrio.","Matrix of partial derivatives describing the system near an equilibrium."),"TN3"],
+["Eigenvalor",L("Número cuyo signo indica si un equilibrio es estable o inestable.","Number whose sign tells whether an equilibrium is stable or unstable."),"TN3"],
+["IFFL",L("Incoherent feedforward loop: motivo que permite adaptación.","Incoherent feedforward loop: motif that enables adaptation."),"LN3"]]
+const sid=t=>'t-'+t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
+const nm=(x,l)=>NM[x[0]][l=='es'?0:1];
+function render(){
+  const l=kbLang(),es=l=='es',q=document.getElementById('q').value.toLowerCase().trim(),g=GL.filter(x=>(NM[x[0]].join(' ')+' '+x[1][l]).toLowerCase().includes(q)).sort((a,b)=>nm(a,l).localeCompare(nm(b,l)));
+  const mat=MAT.filter(m=>!q||(m[0]+m[2][l]).toLowerCase().includes(q));
+  document.getElementById('nav').innerHTML=
+   (q?'':`<div class="docs-grp">${es?'Empezar':'Start'}</div><a href="#prereq">${es?'Qué conviene saber':'What helps to know'}</a><a href="#leer">${es?'Cómo leer el sitio':'How to read this site'}</a>`)+
+   (mat.length?`<div class="docs-grp">${es?'Material':'Material'}</div>`+mat.map(m=>`<a href="${ref(m[0])}">${m[0]}<small>${m[2][l]}</small></a>`).join(''):'')+
+   `<div class="docs-grp">${es?'Glosario':'Glossary'}</div>`+(g.length?g.map(x=>`<a href="#${sid(x[0])}">${nm(x,l)}</a>`).join(''):`<a>—</a>`);
+  document.getElementById('gloss').innerHTML=g.map(x=>`<div class="kb-term" id="${sid(x[0])}"><b>${nm(x,l)}</b><p>${x[1][l]}</p><a href="${ref(x[2])}">${es?'Ver en':'See in'} ${x[2]} →</a>${x[3]?` · <a href="lab.html#${x[3]}">${es?'Probar':'Try'} ▶</a>`:''}</div>`).join('');
+  spy();
+}
+// scroll-spy: resalta en el sidebar la sección o término visible
+function spy(){const links=[...document.querySelectorAll('#nav a[href^="#"]')];if(!links.length)return;
+  let cur=links[0];links.forEach(a=>{const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<160)cur=a;});
+  links.forEach(a=>a.classList.toggle('on',a===cur));}
+addEventListener('scroll',spy,{passive:true});
+document.addEventListener('langchange',render);
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('tog').onclick=()=>document.getElementById('side').classList.toggle('open');
+document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('a'))document.getElementById('side').classList.remove('open');});
+</script>
+</body></html>

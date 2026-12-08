@@ -9,12 +9,12 @@
     <link rel="icon" type="image/svg+xml" href="../../../images/bacteria favicon.svg">
 
     <link rel="stylesheet" href="../../../static/custom.css">
+    <link rel="stylesheet" href="../../../static/kb.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- MathJax para matemáticas -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script>
         window.MathJax = {
             tex: {
@@ -45,6 +45,8 @@
                 <a href="../../../index.html" data-es="Inicio" data-en="Home">Inicio</a>
                 <a href="../../../workshop2025.html" data-es="Workshop 2025" data-en="Workshop 2025">Workshop 2025</a>
                 <a href="../../../about.html" data-es="Sobre Nosotros" data-en="About Us">Sobre Nosotros</a>
+                <a href="../../../learn.html" data-es="Guía de inicio" data-en="Start guide">Guía de inicio</a>
+                <a href="../../../lab.html" data-es="Laboratorio 3D" data-en="3D Lab">Laboratorio 3D</a>
                 <a href="https://github.com/polarbio/wsynbio-2025" target="_blank">GitHub</a>
                 
                 <!-- Language Toggle -->
@@ -146,12 +148,21 @@
                    Llamemos $Y$ y $X$ a los genes que codifican a los represores transcripcionales. Los eventos bioquímicos que ocurren aquí estan dados por las siguientes reacciones químicas:
                 </p>
 
-                <div class="math-block">
+                <div class="math-block only-es">
                     $$\begin{align}
-                    \emptyset &\xrightarrow{h(Y)} X && \text{(Sintesis de $X$ dada por una funcion de hill dependiente de $Y$)}\\
-                    \emptyset &\xrightarrow{h(X)} Y && \text{(Sintesis de $Y$ dada por una funcion de hill dependiente de $X$)}\\
+                    \emptyset &\xrightarrow{h(Y)} X && \text{(Síntesis de $X$ dada por una función de Hill dependiente de $Y$)}\\
+                    \emptyset &\xrightarrow{h(X)} Y && \text{(Síntesis de $Y$ dada por una función de Hill dependiente de $X$)}\\
                     X &\xrightarrow{\delta} \emptyset && \text{(Degradación de $X$)} \\
                     Y &\xrightarrow{\delta} \emptyset && \text{(Degradación de $Y$)}
+                    \end{align}$$
+                </div>
+
+<div class="math-block only-en">
+                    $$\begin{align}
+                    \emptyset &\xrightarrow{h(Y)} X && \text{(Synthesis of $X$ given by a Hill function that depends on $Y$)}\\
+                    \emptyset &\xrightarrow{h(X)} Y && \text{(Synthesis of $Y$ given by a Hill function that depends on $X$)}\\
+                    X &\xrightarrow{\delta} \emptyset && \text{(Degradation of $X$)} \\
+                    Y &\xrightarrow{\delta} \emptyset && \text{(Degradation of $Y$)}
                     \end{align}$$
                 </div>
 
@@ -375,11 +386,19 @@
                    Las reacciones químicas que describen al repressilator son las siguientes: 
                 </p>
 
-                <div class="math-block">
+                <div class="math-block only-es">
                     $$\begin{align}
                     \emptyset &\xrightarrow{f(z)} X && X \xrightarrow{\delta} \emptyset && \text{Producción y degradación de X}\\
                     \emptyset &\xrightarrow{g(x)} Y && Y \xrightarrow{\delta} \emptyset && \text{Producción y degradación de Y}\\
                     \emptyset &\xrightarrow{h(y)} Z && Z \xrightarrow{\delta} \emptyset && \text{Producción y degradación de Z}
+                    \end{align}$$
+                </div>
+
+<div class="math-block only-en">
+                    $$\begin{align}
+                    \emptyset &\xrightarrow{f(z)} X && X \xrightarrow{\delta} \emptyset && \text{Production and degradation of X}\\
+                    \emptyset &\xrightarrow{g(x)} Y && Y \xrightarrow{\delta} \emptyset && \text{Production and degradation of Y}\\
+                    \emptyset &\xrightarrow{h(y)} Z && Z \xrightarrow{\delta} \emptyset && \text{Production and degradation of Z}
                     \end{align}$$
                 </div>
 
@@ -598,5 +617,7 @@
             MathJax.typesetPromise();
         }
     </script>
+    <script src="../../../static/lecture-kit.js"></script>
+    <script src="../../../static/motion.js"></script>
 </body>
 </html>
